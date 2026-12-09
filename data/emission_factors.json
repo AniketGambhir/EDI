@@ -1,0 +1,74 @@
+{
+  "transport": {
+    "Car (petrol)": {
+      "factor": 0.192,
+      "unit": "km"
+    },
+    "Car (diesel)": {
+      "factor": 0.171,
+      "unit": "km"
+    },
+    "Motorcycle": {
+      "factor": 0.103,
+      "unit": "km"
+    },
+    "Bus": {
+      "factor": 0.089,
+      "unit": "km"
+    },
+    "Train": {
+      "factor": 0.041,
+      "unit": "km"
+    },
+    "Flight (short-haul)": {
+      "factor": 0.255,
+      "unit": "km"
+    }
+  },
+  "electricity": {
+    "Grid electricity": {
+      "factor": 0.708,
+      "unit": "kWh"
+    },
+    "Renewable electricity": {
+      "factor": 0.05,
+      "unit": "kWh"
+    }
+  },
+  "food": {
+    "Beef": {
+      "factor": 27,
+      "unit": "kg"
+    },
+    "Chicken": {
+      "factor": 6.9,
+      "unit": "kg"
+    },
+    "Dairy": {
+      "factor": 3.2,
+      "unit": "kg"
+    },
+    "Vegetables": {
+      "factor": 2,
+      "unit": "kg"
+    },
+    "Plant-based meal": {
+      "factor": 1.4,
+      "unit": "meal"
+    }
+  },
+  "shopping": {
+    "Clothing purchase": {
+      "factor": 8,
+      "unit": "item"
+    },
+    "Electronics purchase": {
+      "factor": 55,
+      "unit": "item"
+    },
+    "General shopping": {
+      "factor": 2.5,
+      "unit": "item"
+    }
+  }
+}
