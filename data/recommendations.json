@@ -1,0 +1,26 @@
+{
+  "transport": [
+    "Try combining errands into one trip or using public transport.",
+    "Walk or cycle for short journeys when practical.",
+    "Consider carpooling to reduce emissions per passenger."
+  ],
+  "electricity": [
+    "Switch off unused appliances and avoid standby power.",
+    "Use LED lighting and efficient appliances.",
+    "Adjust air-conditioning settings and improve room insulation."
+  ],
+  "food": [
+    "Try one or two plant-based meals each week.",
+    "Plan meals to reduce food waste.",
+    "Choose seasonal, locally available produce where practical."
+  ],
+  "shopping": [
+    "Repair, reuse, or borrow items before buying new ones.",
+    "Choose durable products and avoid unnecessary packaging.",
+    "Consider second-hand options for clothing and electronics."
+  ],
+  "general": [
+    "Log your activities regularly to understand your biggest sources of emissions.",
+    "Choose one realistic reduction goal for the coming week."
+  ]
+}
