@@ -4,7 +4,8 @@ let categoryChart = null;
 let trendChart = null;
 
 const money = n => Number(n || 0).toFixed(2);
-const now = new Date();\nconst today = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
+const now = new Date();
+const today = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
 $("todayLabel").textContent = new Date().toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric",year:"numeric"});
 $("activityDate").value = today;
 
@@ -125,7 +126,7 @@ $("exportBtn").addEventListener("click",async()=>{
     const rows=await api("/api/activities");
     const columns=["Date","Category","Activity","Amount","Unit","Emissions (kg CO2e)"];
     const csv=[columns,...rows.map(r=>[r.activity_date,r.category,r.activity,r.amount,r.unit,r.emissions])]
-      .map(row=>row.map(value=>'"'+String(value??"").replace(/"/g,'""')+'"').join(",")).join("\\r\\n");
+      .map(row=>row.map(value=>'"'+String(value??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");
     const blob=new Blob([csv],{type:"text/csv;charset=utf-8;"});
     const url=URL.createObjectURL(blob);
     const link=document.createElement("a");link.href=url;link.download="ecotrack-activities.csv";link.click();URL.revokeObjectURL(url);
