@@ -31,7 +31,8 @@ async function refresh() {
   const [summary, activities, insights] = await Promise.all([
     api("/api/summary"),api("/api/activities"),api("/api/insights")
   ]);
-  $("totalEmissions").innerHTML = `${money(summary.total)} <small>kg CO₂e</small>`;\n  updateSimulator(Number(summary.total));
+  $("totalEmissions").innerHTML = `${money(summary.total)} <small>kg CO₂e</small>`;
+  updateSimulator(Number(summary.total));
   $("activityCount").textContent = summary.count;
   $("topCategory").textContent = insights.dominant_category === "general" ? "—" : insights.dominant_category[0].toUpperCase()+insights.dominant_category.slice(1);
   renderCategory(summary.categories);
