@@ -39,6 +39,15 @@
         <div class="chart-wrap"><canvas id="categoryChart"></canvas><div class="empty-chart" id="chartEmpty">Log activities to see your footprint breakdown.</div></div>
       </article>
     </section>
+    <section class="panel simulator-panel">
+      <div class="panel-heading"><div><p class="eyebrow">PLAN A GREENER ROUTINE</p><h2>What-if impact simulator</h2></div><span class="panel-symbol">↗</span></div>
+      <p class="muted small">Explore how reducing your currently logged footprint could change your impact. This is a scenario based on your recorded total, not a prediction.</p>
+      <div class="simulator-grid">
+        <div class="sim-control"><label for="reductionRange">Potential reduction <strong id="reductionValue">20%</strong></label><input id="reductionRange" type="range" min="5" max="60" step="5" value="20"><div class="range-labels"><span>5%</span><span>60%</span></div></div>
+        <div class="sim-result"><span>Potential emissions avoided</span><strong id="simSaved">0.000 kg</strong></div>
+        <div class="sim-result"><span>New estimated total</span><strong id="simTotal">0.000 kg</strong></div>
+      </div>
+    </section>
     <section class="content-grid lower-grid">
       <article class="panel">
         <div class="panel-heading"><div><p class="eyebrow">LAST 7 DAYS</p><h2>Emission trend</h2></div><span class="subtle">Daily kg CO₂e</span></div>
@@ -52,7 +61,7 @@
       </article>
     </section>
     <section class="panel history-panel">
-      <div class="panel-heading"><div><p class="eyebrow">YOUR RECORD</p><h2>Recent activities</h2></div><button class="text-btn" id="refreshBtn" type="button">Refresh ↻</button></div>
+      <div class="panel-heading"><div><p class="eyebrow">YOUR RECORD</p><h2>Recent activities</h2></div><div class="history-actions"><button class="text-btn" id="exportBtn" type="button">Export CSV ↓</button><button class="text-btn" id="refreshBtn" type="button">Refresh ↻</button></div></div>
       <div class="table-scroll"><table><thead><tr><th>DATE</th><th>CATEGORY</th><th>ACTIVITY</th><th>AMOUNT</th><th>FOOTPRINT</th><th></th></tr></thead><tbody id="activityRows"><tr><td colspan="6" class="empty-row">No activities yet. Add your first activity above.</td></tr></tbody></table></div>
     </section>
     <footer>EcoTrack AI <span>•</span> Track thoughtfully. Live sustainably. <span class="footer-note">Emission factors are illustrative estimates.</span></footer>
