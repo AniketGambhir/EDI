@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b25">
+  <title>EcoTrack AI — Green Impact Dashboard</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">E</span><span>EcoTrack<span class="accent">AI</span><small>PERSONAL GREEN IMPACT</small></span></a>
+    <div class="top-actions"><span class="live-dot"></span><span>Tracking your impact</span></div>
+  </header>
+  <main class="shell">
+    <section class="welcome">
+      <div><p class="eyebrow">YOUR SUSTAINABILITY OVERVIEW</p><h1>Make every action <em>count.</em></h1><p class="muted">Understand your footprint, discover better habits, and track your progress.</p></div>
+      <div class="date-chip" id="todayLabel"></div>
+    </section>
+    <section class="stats-grid">
+      <article class="stat-card"><span class="stat-icon">◉</span><span class="stat-label">TOTAL FOOTPRINT</span><strong id="totalEmissions">0.00 <small>kg CO₂e</small></strong><span class="stat-note">All logged activities</span></article>
+      <article class="stat-card"><span class="stat-icon">▤</span><span class="stat-label">ACTIVITIES LOGGED</span><strong id="activityCount">0</strong><span class="stat-note">Keep building your picture</span></article>
+      <article class="stat-card"><span class="stat-icon">↗</span><span class="stat-label">TOP EMISSION SOURCE</span><strong id="topCategory">—</strong><span class="stat-note">Your biggest opportunity</span></article>
+    </section>
+    <section class="content-grid">
+      <article class="panel logger">
+        <div class="panel-heading"><div><p class="eyebrow">ADD YOUR IMPACT</p><h2>Log an activity</h2></div><span class="panel-symbol">＋</span></div>
+        <form id="activityForm">
+          <label>Activity category<select id="category" required><option value="transport">Transport</option><option value="electricity">Electricity</option><option value="food">Food</option><option value="shopping">Shopping</option></select></label>
+          <label>Activity type<select id="activity" required></select></label>
+          <div class="form-row"><label>Amount<input id="amount" type="number" min="0.01" step="0.01" placeholder="e.g. 12" required></label><label>Date<input id="activityDate" type="date" required></label></div>
+          <div class="factor-hint" id="factorHint">Choose an activity to see its unit.</div>
+          <button class="primary-btn" type="submit">＋ Add activity</button><p class="form-message" id="formMessage" role="status"></p>
+        </form>
+      </article>
+      <article class="panel chart-panel">
+        <div class="panel-heading"><div><p class="eyebrow">YOUR EMISSIONS</p><h2>Category breakdown</h2></div><span class="subtle">kg CO₂e</span></div>
+        <div class="chart-wrap"><canvas id="categoryChart"></canvas><div class="empty-chart" id="chartEmpty">Log activities to see your footprint breakdown.</div></div>
+      </article>
+    </section>
+    <section class="content-grid lower-grid">
+      <article class="panel">
+        <div class="panel-heading"><div><p class="eyebrow">LAST 7 DAYS</p><h2>Emission trend</h2></div><span class="subtle">Daily kg CO₂e</span></div>
+        <div class="trend-wrap"><canvas id="trendChart"></canvas></div>
+        <p class="forecast" id="forecastText">Your 7-day forecast will appear here after you log activities.</p>
+      </article>
+      <article class="panel tips-panel">
+        <div class="panel-heading"><div><p class="eyebrow">AI-ASSISTED INSIGHTS</p><h2>Small steps, real impact</h2></div><span class="sparkle">✳</span></div>
+        <p class="muted small">Suggestions based on your highest-emission category.</p>
+        <ul id="recommendations" class="tips-list"><li>Start logging activities to receive personalized suggestions.</li></ul>
+      </article>
+    </section>
+    <section class="panel history-panel">
+      <div class="panel-heading"><div><p class="eyebrow">YOUR RECORD</p><h2>Recent activities</h2></div><button class="text-btn" id="refreshBtn" type="button">Refresh ↻</button></div>
+      <div class="table-scroll"><table><thead><tr><th>DATE</th><th>CATEGORY</th><th>ACTIVITY</th><th>AMOUNT</th><th>FOOTPRINT</th><th></th></tr></thead><tbody id="activityRows"><tr><td colspan="6" class="empty-row">No activities yet. Add your first activity above.</td></tr></tbody></table></div>
+    </section>
+    <footer>EcoTrack AI <span>•</span> Track thoughtfully. Live sustainably. <span class="footer-note">Emission factors are illustrative estimates.</span></footer>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
