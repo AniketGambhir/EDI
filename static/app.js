@@ -4,7 +4,7 @@ let categoryChart = null;
 let trendChart = null;
 
 const money = n => Number(n || 0).toFixed(2);
-const today = new Date().toISOString().slice(0,10);
+const now = new Date();\nconst today = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
 $("todayLabel").textContent = new Date().toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric",year:"numeric"});
 $("activityDate").value = today;
 
@@ -18,7 +18,7 @@ async function api(path, options={}) {
 function updateActivityOptions() {
   const category = $("category").value;
   const items = factors[category] || {};
-  $("activity").innerHTML = Object.keys(items).map(name=>`<option value="${name}">${name}</option>`).join("");
+  $("activity").innerHTML = Object.keys(items).map(name=>`<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`).join("");
   updateFactorHint();
 }
 function updateFactorHint() {
@@ -30,7 +30,7 @@ async function refresh() {
   const [summary, activities, insights] = await Promise.all([
     api("/api/summary"),api("/api/activities"),api("/api/insights")
   ]);
-  $("totalEmissions").innerHTML = `${money(summary.total)} <small>kg CO₂e</small>`;
+  $("totalEmissions").innerHTML = `${money(summary.total)} <small>kg CO₂e</small>`;\n  updateSimulator(Number(summary.total));
   $("activityCount").textContent = summary.count;
   $("topCategory").textContent = insights.dominant_category === "general" ? "—" : insights.dominant_category[0].toUpperCase()+insights.dominant_category.slice(1);
   renderCategory(summary.categories);
@@ -111,3 +111,23 @@ $("refreshBtn").addEventListener("click",()=>refresh().catch(e=>alert(e.message)
     console.error(error);
   }
 })();
+
+function updateSimulator(total=Number(($("totalEmissions").textContent||"0").replace(/[^0-9.]/g,""))||0) {
+  const percent=Number($("reductionRange").value||20);
+  const saved=total*percent/100;
+  $("reductionValue").textContent=percent+"%";
+  $("simSaved").textContent=saved.toFixed(3)+" kg";
+  $("simTotal").textContent=Math.max(0,total-saved).toFixed(3)+" kg";
+}
+$("reductionRange").addEventListener("input",()=>updateSimulator());
+$("exportBtn").addEventListener("click",async()=>{
+  try {
+    const rows=await api("/api/activities");
+    const columns=["Date","Category","Activity","Amount","Unit","Emissions (kg CO2e)"];
+    const csv=[columns,...rows.map(r=>[r.activity_date,r.category,r.activity,r.amount,r.unit,r.emissions])]
+      .map(row=>row.map(value=>'"'+String(value??"").replace(/"/g,'""')+'"').join(",")).join("\\r\\n");
+    const blob=new Blob([csv],{type:"text/csv;charset=utf-8;"});
+    const url=URL.createObjectURL(blob);
+    const link=document.createElement("a");link.href=url;link.download="ecotrack-activities.csv";link.click();URL.revokeObjectURL(url);
+  } catch(error) { alert("Could not export activities: "+error.message); }
+});
